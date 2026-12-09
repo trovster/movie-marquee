@@ -18,6 +18,7 @@ const history: SignState[] = [];
 let toastTimer: ReturnType<typeof setTimeout>;
 let imageUrl: string | null = null;
 let exportBusy = false;
+let soundEnabled = true;
 let bulbEffects: ReturnType<typeof startBulbEffects> | undefined;
 let cancelLetterDrag: (() => void) | null = null;
 
@@ -122,6 +123,21 @@ for (const [id, property] of [['lights', 'lights'], ['backlit', 'backlit']] as c
     update();
   });
 }
+
+$('#sound').addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  $('#sound').setAttribute('aria-checked', String(soundEnabled));
+  $('#sound').title = soundEnabled ? 'Turn sound off' : 'Turn sound on';
+  if (soundEnabled) bulbSound.unlock();
+});
+
+$('#clear-text').addEventListener('click', () => {
+  selectLetter(null);
+  if (!state.lines.some((line) => line.trim())) return;
+  saveHistory();
+  state.lines = blankSign().lines;
+  update();
+});
 
 function undo() {
   const previous = history.pop();
@@ -369,7 +385,7 @@ const bulbSound = createBulbSound();
 document.addEventListener('pointerdown', bulbSound.unlock, { once: true });
 document.addEventListener('keydown', bulbSound.unlock, { once: true });
 bulbEffects = startBulbEffects($('#artwork'), () => state.lights, () => state.offBulbs, (count) => {
-  bulbSound.pop(count);
+  if (soundEnabled) bulbSound.pop(count);
   if ((bulbEffects?.unlitBulbs().length ?? 0) >= 10) {
     state.lights = false;
     update();
