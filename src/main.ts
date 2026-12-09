@@ -36,7 +36,7 @@ let cancelLetterDrag: (() => void) | null = null;
 
 $('#app').innerHTML = `
   <header class="header">
-    <div class="brand"><a class="brand-mark" href="/" aria-label="Movie Marquee home">M<span aria-hidden="true">✦</span></a><div><h1>Movie Marquee</h1><a class="attribution" href="https://www.trovster.com" target="_blank" rel="noopener noreferrer">A little thing by <span>trovster</span></a></div></div>
+    <div class="brand"><a class="brand-mark" href="/" aria-label="Movie Marquee home"><img src="/favicon.svg" width="43" height="43" alt="" /></a><div><h1>Movie Marquee</h1><a class="attribution" href="https://www.trovster.com" target="_blank" rel="noopener noreferrer">A little thing by <span>trovster</span></a></div></div>
     <div class="header-actions"><button class="button" id="share">${icon('share')}<span>Share</span></button><button class="button primary" id="download">${icon('download')}<span>Download<span class="desktop-word"> image</span></span></button><span class="header-divider"></span><button class="button tray-toggle" id="tray-toggle" aria-label="Toggle letter tray" title="Letter tray" aria-expanded="true" aria-controls="letter-panel">${icon('tray')}</button></div>
   </header>
   <main class="workspace" id="workspace">
