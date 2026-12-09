@@ -154,8 +154,6 @@ function selectLetter(character: string | null) {
   document.querySelectorAll<HTMLButtonElement>('.letter-tile').forEach((tile) => tile.setAttribute('aria-pressed', String(tile.dataset.character === character)));
   $('#scene').classList.toggle('placing-letter', character !== null);
   if (character === null) showDrop(null);
-  $('#selected-hint').hidden = character === null;
-  $('#selected-hint').textContent = character === null ? '' : `${character === ' ' ? 'Blank tile' : character} selected. Tap the board to place. Esc to cancel.`;
 }
 
 function boardPosition(clientX: number, clientY: number): BoardPosition | null {
@@ -181,7 +179,6 @@ function dropLetter(position: BoardPosition, character: string) {
   state = placeLetter(state, position.row, position.column, character);
   activeRow = position.row;
   update();
-  notify(`${character === ' ' ? 'Blank tile' : character} placed on line ${position.row + 1}.`);
 }
 
 $('#board-inputs').addEventListener('pointerdown', (event) => {
@@ -381,9 +378,11 @@ window.addEventListener('hashchange', () => { const shared = decodeSign(location
 
 update();
 setPanel(panelOpen, false);
-const bulbSound = createBulbSound();
-document.addEventListener('pointerdown', bulbSound.unlock, { once: true });
-document.addEventListener('keydown', bulbSound.unlock, { once: true });
+const bulbSound = createBulbSound(() => soundEnabled);
+// Touch activation happens on release; keep retrying after blocked gestures or interruptions.
+for (const event of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) {
+  document.addEventListener(event, bulbSound.unlock, { capture: true, passive: true });
+}
 bulbEffects = startBulbEffects($('#artwork'), () => state.lights, () => state.offBulbs, (count) => {
   if (soundEnabled) bulbSound.pop(count);
   if ((bulbEffects?.unlitBulbs().length ?? 0) >= 10) {
