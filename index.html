@@ -27,10 +27,152 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href="https://movie-marquee.trovster.com/" />
+    <link rel="stylesheet" href="/src/style.css" />
     <title>Movie Marquee</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <header class="header">
+        <div class="brand">
+          <a class="brand-mark" href="/" aria-label="Movie Marquee home"><img src="/favicon.svg" width="43" height="43" alt="" /></a>
+          <div>
+            <h1>Movie Marquee</h1>
+            <a class="attribution" href="https://www.trovster.com" target="_blank" rel="noopener noreferrer">A little thing by <span>trovster</span></a>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="button" id="share" type="button" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8" /></svg>
+            <span>Share</span>
+          </button>
+          <button class="button primary" id="download" type="button" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" /></svg>
+            <span>Download<span class="desktop-word"> image</span></span>
+          </button>
+          <span class="header-divider"></span>
+          <button class="button tray-toggle" id="tray-toggle" type="button" aria-label="Toggle letter tray" title="Letter tray" aria-expanded="true" aria-controls="letter-panel" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16M18 8h.01M18 12h.01M18 16h.01" /></svg>
+          </button>
+        </div>
+      </header>
+      <main class="workspace" id="workspace">
+        <aside class="letter-panel" id="letter-panel" aria-label="Letter tray">
+          <div class="panel-content">
+            <div class="panel-inner">
+              <div class="line-fields">
+                <label class="line-label" for="line-0">
+                  <span>Line 1<span class="line-count" id="count-0">0 / 24</span></span>
+                  <input id="line-0" class="line-field" data-row="0" placeholder="Your words here…" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" disabled />
+                </label>
+                <label class="line-label" for="line-1">
+                  <span>Line 2<span class="line-count" id="count-1">0 / 24</span></span>
+                  <input id="line-1" class="line-field" data-row="1" placeholder="Your words here…" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" disabled />
+                </label>
+                <label class="line-label" for="line-2">
+                  <span>Line 3<span class="line-count" id="count-2">0 / 24</span></span>
+                  <input id="line-2" class="line-field" data-row="2" placeholder="Your words here…" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" disabled />
+                </label>
+              </div>
+              <div class="letters-section">
+                <div class="letter-tabs" role="tablist" aria-label="Letter collection">
+                  <button role="tab" id="tab-letters" type="button" aria-controls="letter-grid" aria-selected="true" data-set="letters" disabled>A–Z</button>
+                  <button role="tab" id="tab-numbers" type="button" aria-controls="letter-grid" aria-selected="false" tabindex="-1" data-set="numbers" disabled>0–9</button>
+                  <button role="tab" id="tab-symbols" type="button" aria-controls="letter-grid" aria-selected="false" tabindex="-1" data-set="symbols" disabled>&amp; ! ?</button>
+                </div>
+                <div id="letter-grid" class="letter-grid" role="tabpanel" aria-labelledby="tab-letters">
+                  <button class="letter-tile" type="button" data-character="A" aria-label="Select A" aria-pressed="false" disabled>A</button>
+                  <button class="letter-tile" type="button" data-character="B" aria-label="Select B" aria-pressed="false" disabled>B</button>
+                  <button class="letter-tile" type="button" data-character="C" aria-label="Select C" aria-pressed="false" disabled>C</button>
+                  <button class="letter-tile" type="button" data-character="D" aria-label="Select D" aria-pressed="false" disabled>D</button>
+                  <button class="letter-tile" type="button" data-character="E" aria-label="Select E" aria-pressed="false" disabled>E</button>
+                  <button class="letter-tile" type="button" data-character="F" aria-label="Select F" aria-pressed="false" disabled>F</button>
+                  <button class="letter-tile" type="button" data-character="G" aria-label="Select G" aria-pressed="false" disabled>G</button>
+                  <button class="letter-tile" type="button" data-character="H" aria-label="Select H" aria-pressed="false" disabled>H</button>
+                  <button class="letter-tile" type="button" data-character="I" aria-label="Select I" aria-pressed="false" disabled>I</button>
+                  <button class="letter-tile" type="button" data-character="J" aria-label="Select J" aria-pressed="false" disabled>J</button>
+                  <button class="letter-tile" type="button" data-character="K" aria-label="Select K" aria-pressed="false" disabled>K</button>
+                  <button class="letter-tile" type="button" data-character="L" aria-label="Select L" aria-pressed="false" disabled>L</button>
+                  <button class="letter-tile" type="button" data-character="M" aria-label="Select M" aria-pressed="false" disabled>M</button>
+                  <button class="letter-tile" type="button" data-character="N" aria-label="Select N" aria-pressed="false" disabled>N</button>
+                  <button class="letter-tile" type="button" data-character="O" aria-label="Select O" aria-pressed="false" disabled>O</button>
+                  <button class="letter-tile" type="button" data-character="P" aria-label="Select P" aria-pressed="false" disabled>P</button>
+                  <button class="letter-tile" type="button" data-character="Q" aria-label="Select Q" aria-pressed="false" disabled>Q</button>
+                  <button class="letter-tile" type="button" data-character="R" aria-label="Select R" aria-pressed="false" disabled>R</button>
+                  <button class="letter-tile" type="button" data-character="S" aria-label="Select S" aria-pressed="false" disabled>S</button>
+                  <button class="letter-tile" type="button" data-character="T" aria-label="Select T" aria-pressed="false" disabled>T</button>
+                  <button class="letter-tile" type="button" data-character="U" aria-label="Select U" aria-pressed="false" disabled>U</button>
+                  <button class="letter-tile" type="button" data-character="V" aria-label="Select V" aria-pressed="false" disabled>V</button>
+                  <button class="letter-tile" type="button" data-character="W" aria-label="Select W" aria-pressed="false" disabled>W</button>
+                  <button class="letter-tile" type="button" data-character="X" aria-label="Select X" aria-pressed="false" disabled>X</button>
+                  <button class="letter-tile" type="button" data-character="Y" aria-label="Select Y" aria-pressed="false" disabled>Y</button>
+                  <button class="letter-tile" type="button" data-character="Z" aria-label="Select Z" aria-pressed="false" disabled>Z</button>
+                  <button class="letter-tile" type="button" data-character=" " aria-label="Select blank tile to remove a letter" aria-pressed="false" disabled>␣</button>
+                </div>
+                <p class="selected-hint" id="selected-hint" role="status" hidden></p>
+              </div>
+              <p class="javascript-notice" id="javascript-notice">JavaScript is required to create, edit, download, and share your marquee.</p>
+              <button class="example-button" id="example" type="button" disabled hidden>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.5 0 3-1.7 4.5-4M14 10c1.5-2.3 2.5-4 4-4h3m-4-4 4 4-4 4" /></svg>
+                Random message
+              </button>
+            </div>
+          </div>
+        </aside>
+        <section class="studio" aria-label="Marquee editor">
+          <div class="scene-wrap">
+            <div class="scene" id="scene">
+              <div id="artwork"><img src="/marquee.svg" width="1400" height="850" alt="A blank vintage movie marquee with three lines and illuminated bulbs." /></div>
+              <div class="board-inputs" id="board-inputs">
+                <input class="board-input" id="board-line-0" data-row="0" aria-label="Marquee line 1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" disabled />
+                <input class="board-input" id="board-line-1" data-row="1" aria-label="Marquee line 2" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" disabled />
+                <input class="board-input" id="board-line-2" data-row="2" aria-label="Marquee line 3" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" disabled />
+              </div>
+              <div class="drop-target" id="drop-target" hidden></div>
+            </div>
+          </div>
+          <div class="stage-controls">
+            <div class="lighting-controls">
+              <button class="lighting-control" id="lights" type="button" role="switch" aria-checked="true" disabled>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 12a6 6 0 1 1 8 0c-1.5 1-1 3-1 3H9s.5-2-1-3Z" /></svg>
+                <span>Bulbs</span><span class="switch" aria-hidden="true"></span>
+              </button>
+              <span class="control-divider"></span>
+              <button class="lighting-control" id="backlit" type="button" role="switch" aria-checked="true" disabled>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
+                <span>Backlight</span><span class="switch" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <div class="toast" id="toast" role="status" hidden></div>
+      <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
+        <div class="dialog-heading">
+          <h2 id="share-title">Share your marquee</h2>
+          <button class="icon-button" id="close-share" type="button" aria-label="Close sharing options" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+          </button>
+        </div>
+        <img id="share-preview" alt="Preview of your cinema marquee" />
+        <div class="share-actions">
+          <button class="button primary" id="copy-link" type="button" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 14 4-4m-5 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 9a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2" transform="translate(1 0) scale(.9)" /></svg>
+            Copy sign link
+          </button>
+          <button class="button" id="share-image" type="button" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8" /></svg>
+            Share image
+          </button>
+          <button class="button" id="dialog-download" type="button" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" /></svg>
+            Save image
+          </button>
+        </div>
+        <p id="share-status" class="share-status" role="status"></p>
+        <label class="share-link-label" for="share-url">Link to this exact sign</label>
+        <input id="share-url" class="share-url" readonly disabled />
+      </dialog>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

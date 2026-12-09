@@ -4,6 +4,8 @@ A vintage cinema sign maker. Start with three blank lines, type directly on the 
 
 Uses the same static Vite + TypeScript setup. No backend, external fonts, image services, or runtime dependencies. The marquee is original SVG artwork; the screen and PNG export use the same renderer.
 
+The HTML and CSS display the interface, alphabet tray, and a static blank marquee before JavaScript loads. Controls stay disabled and a JavaScript requirement message appears in place of **Random message** until the editor is ready. JavaScript enhances the existing markup with editing, lighting, sharing, and downloads.
+
 ## Development
 
 Requires Node.js 24 or newer, pinned in `.nvmrc`.
@@ -51,7 +53,7 @@ Tests cover text handling, exact tile placement, share-state validation, lightin
 
 Edit the example messages in `src/examples.ts`, with exactly three strings per entry. The board starts blank. **Random message** cycles through all eight examples in a random order before repeating, and avoids consecutive repeats between cycles.
 
-`public/og-image.png` is the 1200 × 630 social preview. Favicons are supplied as SVG, PNG, and a multi-size ICO; `public/apple-touch-icon.png` is 180 × 180. Open Graph, Twitter, canonical, and icon metadata are in `index.html`.
+`public/marquee.svg` is the static blank marquee shown before JavaScript enhances the editor. `public/og-image.png` is the 1200 × 630 social preview. Favicons are supplied as SVG, PNG, and a multi-size ICO; `public/apple-touch-icon.png` is 180 × 180. Open Graph, Twitter, canonical, and icon metadata are in `index.html`.
 
 To regenerate these images from the marquee renderer and SVG icon, install librsvg and ImageMagick, then run `npm run assets`. Normal builds use the committed images and do not require those tools.
 

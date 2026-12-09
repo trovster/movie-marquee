@@ -13,6 +13,7 @@ const rasterise = (source, destination, width, height = width) =>
   execFileSync('rsvg-convert', ['-w', String(width), '-h', String(height), '-o', destination, source]);
 
 try {
+  writeFileSync(join(root, 'public/marquee.svg'), renderMarquee(blankSign(), [], { background: false }) + '\n');
   const state = blankSign();
   state.lines[0] = centerLine('CREATE YOUR OWN');
   state.lines[1] = centerLine('MOVIE MARQUEE');
@@ -27,7 +28,7 @@ try {
   rasterise(favicon, join(root, 'public/favicon-32x32.png'), 32);
   rasterise(favicon, join(temporary, 'favicon-16.png'), 16);
   execFileSync('magick', [join(temporary, 'favicon-16.png'), join(root, 'public/favicon-32x32.png'), '-strip', join(root, 'public/favicon.ico')]);
-  console.log('Generated Open Graph image, favicon sizes, and Apple touch icon.');
+  console.log('Generated static marquee, Open Graph image, favicon sizes, and Apple touch icon.');
 } finally {
   rmSync(temporary, { recursive: true, force: true });
 }

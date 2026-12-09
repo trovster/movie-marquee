@@ -1,22 +1,9 @@
-import './style.css';
 import { ALPHABET, COLUMNS, NUMBERS, SYMBOLS, blankSign, centerLine, cleanText, decodeSign, encodeSign, moveLetter, placeLetter, type BoardPosition, type SignState } from './model.ts';
 import { createImage, renderMarquee, SCENE } from './marquee.ts';
 import { startBulbEffects } from './bulbs.ts';
 import { examples } from './examples.ts';
 import { createBulbSound } from './sound.ts';
 
-const icons: Record<string, string> = {
-  download: '<path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/>',
-  share: '<path d="M12 16V3m-5 5 5-5 5 5M5 12v8h14v-8"/>',
-  tray: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M18 8h.01M18 12h.01M18 16h.01"/>',
-  close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  bulb: '<path d="M9 18h6m-5 3h4M8 12a6 6 0 1 1 8 0c-1.5 1-1 3-1 3H9s.5-2-1-3Z"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
-  spark: '<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>',
-  shuffle: '<path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.5 0 3-1.7 4.5-4M14 10c1.5-2.3 2.5-4 4-4h3m-4-4 4 4-4 4"/>',
-  link: '<path d="m10 14 4-4m-5 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 9a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2" transform="translate(1 0) scale(.9)"/>',
-};
-const icon = (name: string, className = '') => `<svg class="icon ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.spark}</svg>`;
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => {
   const element = document.querySelector<T>(selector);
   if (!element) throw new Error(`Missing element: ${selector}`);
@@ -33,30 +20,6 @@ let imageUrl: string | null = null;
 let exportBusy = false;
 let bulbEffects: ReturnType<typeof startBulbEffects> | undefined;
 let cancelLetterDrag: (() => void) | null = null;
-
-$('#app').innerHTML = `
-  <header class="header">
-    <div class="brand"><a class="brand-mark" href="/" aria-label="Movie Marquee home"><img src="/favicon.svg" width="43" height="43" alt="" /></a><div><h1>Movie Marquee</h1><a class="attribution" href="https://www.trovster.com" target="_blank" rel="noopener noreferrer">A little thing by <span>trovster</span></a></div></div>
-    <div class="header-actions"><button class="button" id="share">${icon('share')}<span>Share</span></button><button class="button primary" id="download">${icon('download')}<span>Download<span class="desktop-word"> image</span></span></button><span class="header-divider"></span><button class="button tray-toggle" id="tray-toggle" aria-label="Toggle letter tray" title="Letter tray" aria-expanded="true" aria-controls="letter-panel">${icon('tray')}</button></div>
-  </header>
-  <main class="workspace" id="workspace">
-    <aside class="letter-panel" id="letter-panel" aria-label="Letter tray">
-      <div class="panel-content"><div class="panel-inner">
-      <div class="line-fields">${[0,1,2].map((row) => `<label class="line-label" for="line-${row}"><span>Line ${row + 1}<span class="line-count" id="count-${row}">0 / ${COLUMNS}</span></span><input id="line-${row}" class="line-field" data-row="${row}" placeholder="Your words here…" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="${COLUMNS}" /></label>`).join('')}</div>
-      <div class="letters-section"><div class="letter-tabs" role="tablist" aria-label="Letter collection"><button role="tab" id="tab-letters" aria-controls="letter-grid" aria-selected="true" data-set="letters">A–Z</button><button role="tab" id="tab-numbers" aria-controls="letter-grid" aria-selected="false" tabindex="-1" data-set="numbers">0–9</button><button role="tab" id="tab-symbols" aria-controls="letter-grid" aria-selected="false" tabindex="-1" data-set="symbols">& ! ?</button></div><div id="letter-grid" class="letter-grid" role="tabpanel" aria-labelledby="tab-letters"></div><p class="selected-hint" id="selected-hint" role="status" hidden></p></div>
-      <button class="example-button" id="example" ${examples.length ? '' : 'hidden'}>${icon('shuffle')} Random message</button>
-      </div></div>
-    </aside>
-    <section class="studio" aria-label="Marquee editor">
-      <div class="scene-wrap">
-        <div class="scene" id="scene"><div id="artwork"></div><div class="board-inputs" id="board-inputs">${[0,1,2].map((row) => `<input class="board-input" id="board-line-${row}" data-row="${row}" aria-label="Marquee line ${row + 1}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="${COLUMNS}" />`).join('')}</div><div class="drop-target" id="drop-target" hidden></div></div>
-      </div>
-      <div class="stage-controls"><div class="lighting-controls"><button class="lighting-control" id="lights" role="switch" aria-checked="true">${icon('bulb')}<span>Bulbs</span><span class="switch" aria-hidden="true"></span></button><span class="control-divider"></span><button class="lighting-control" id="backlit" role="switch" aria-checked="true">${icon('sun')}<span>Backlight</span><span class="switch" aria-hidden="true"></span></button></div></div>
-    </section>
-  </main>
-  <div class="toast" id="toast" role="status" hidden></div>
-  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title"><div class="dialog-heading"><h2 id="share-title">Share your marquee</h2><button class="icon-button" id="close-share" aria-label="Close sharing options">${icon('close')}</button></div><img id="share-preview" alt="Preview of your cinema marquee"/><div class="share-actions"><button class="button primary" id="copy-link">${icon('link')}Copy sign link</button><button class="button" id="share-image">${icon('share')}Share image</button><button class="button" id="dialog-download">${icon('download')}Save image</button></div><p id="share-status" class="share-status" role="status"></p><label class="share-link-label" for="share-url">Link to this exact sign</label><input id="share-url" class="share-url" readonly /></dialog>
-`;
 
 function notify(message: string) {
   if ($<HTMLDialogElement>('#share-dialog').open) {
@@ -293,19 +256,26 @@ function renderTiles(set = 'letters') {
   grid.setAttribute('aria-labelledby', `tab-${set}`);
   for (const character of characters + ' ') {
     const tile = document.createElement('button');
+    tile.type = 'button';
     tile.className = 'letter-tile';
     tile.textContent = character === ' ' ? '␣' : character;
     tile.dataset.character = character;
     tile.setAttribute('aria-label', character === ' ' ? 'Select blank tile to remove a letter' : `Select ${character}`);
     tile.setAttribute('aria-pressed', 'false');
-    tile.addEventListener('click', () => {
-      if (suppressTileClick) return;
-      selectLetter(selectedLetter === character ? null : character);
-    });
-    tile.addEventListener('pointerdown', (event) => startLetterDrag(event, tile, character));
     grid.append(tile);
   }
 }
+
+$('#letter-grid').addEventListener('click', (event) => {
+  if (suppressTileClick) return;
+  const tile = (event.target as Element).closest<HTMLButtonElement>('.letter-tile');
+  const character = tile?.dataset.character;
+  if (character !== undefined) selectLetter(selectedLetter === character ? null : character);
+});
+$('#letter-grid').addEventListener('pointerdown', (event) => {
+  const tile = (event.target as Element).closest<HTMLButtonElement>('.letter-tile');
+  if (tile?.dataset.character !== undefined) startLetterDrag(event, tile, tile.dataset.character);
+});
 
 const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.letter-tabs button'));
 function activateTab(tab: HTMLButtonElement) {
@@ -393,7 +363,6 @@ $('#share-image').addEventListener('click', async () => {
 });
 window.addEventListener('hashchange', () => { const shared = decodeSign(location.hash); if (shared) { saveHistory(); state = shared; update(); } });
 
-renderTiles();
 update();
 setPanel(panelOpen, false);
 const bulbSound = createBulbSound();
@@ -406,3 +375,8 @@ bulbEffects = startBulbEffects($('#artwork'), () => state.lights, () => state.of
     update();
   }
 });
+
+// Enable the static interface only after its enhancements are ready.
+document.querySelectorAll<HTMLButtonElement | HTMLInputElement>('#app button:disabled, #app input:disabled').forEach((control) => { control.disabled = false; });
+$('#javascript-notice').hidden = true;
+$('#example').hidden = !examples.length;
