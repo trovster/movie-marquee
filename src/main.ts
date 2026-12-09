@@ -100,6 +100,7 @@ function setPanel(open: boolean, restoreFocus = true) {
   if (!open && restoreFocus) $('#tray-toggle').focus();
 }
 
+$('.brand-mark').addEventListener('click', (event) => event.preventDefault());
 $('#tray-toggle').addEventListener('click', () => setPanel(!panelOpen));
 
 function breakBulb(index: number) {
