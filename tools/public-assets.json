@@ -1,0 +1,13 @@
+{
+  "description": "Reviewed assets served by the static marquee application.",
+  "files": [
+    "public/.nojekyll",
+    "public/CNAME",
+    "public/favicon.svg",
+    "public/favicon.ico",
+    "public/favicon-32x32.png",
+    "public/apple-touch-icon.png",
+    "public/og-image.png",
+    "public/robots.txt"
+  ]
+}

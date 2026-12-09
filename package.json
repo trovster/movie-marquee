@@ -1,0 +1,34 @@
+{
+  "name": "movie-marquee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive vintage movie marquee with draggable letters and flickering lights.",
+  "type": "module",
+  "author": {
+    "name": "Trevor Morris",
+    "url": "https://www.trovster.com"
+  },
+  "license": "UNLICENSED",
+  "homepage": "https://movie-marquee.trovster.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trovster/movie-marquee.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run audit && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "audit": "node tools/audit-public.mjs",
+    "assets": "node --experimental-strip-types tools/generate-assets.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  }
+}
