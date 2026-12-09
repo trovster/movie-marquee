@@ -103,7 +103,6 @@ button { -webkit-user-select: none; user-select: none; }
   44% { opacity: .45; }
   75% { opacity: .85; }
 }
-
 .letter-panel { grid-area: panel; border-left: 1px solid #383a31; background: #22241e; min-width: 0; height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #555b43 transparent; }
 .panel-content { min-height: 0; }
 .panel-inner { padding: 20px 26px 28px; }
@@ -181,6 +180,7 @@ button { -webkit-user-select: none; user-select: none; }
   .header .button.primary { font-size: 12px; padding: 9px 10px; gap: 6px; }
   .header .icon { width: 16px; height: 16px; }
   .tray-toggle { width: 36px; }
+  .tray-toggle .icon { transform: rotate(90deg); }
   .workspace, .workspace.panel-closed { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'panel' 'studio'; grid-template-rows: auto 1fr; height: auto; min-height: calc(100svh - 80px); }
   .studio { min-height: calc(100svh - 80px); }
   .scene { width: calc(100% - 16px); max-width: none; flex: none; }
@@ -201,16 +201,18 @@ button { -webkit-user-select: none; user-select: none; }
   .share-dialog h2 { font-size: 25px; }
   .share-actions .button { flex: 1; }
   .toast { font-size: 13px; bottom: 16px; width: max-content; }
+  .line-fields { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 550px) {
+  .brand-mark { display: none; }
 }
 @media (max-width: 390px) {
   .header { padding: 0 12px; }
   .brand h1 { font-size: 21px; }
-  .brand-mark { display: none; }
   .header .button.primary { font-size: 11px; }
   .lighting-controls { gap: 13px; }
   .lighting-control { font-size: 12px; }
   .letter-grid { gap: 7px; }
-  .line-fields { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; }
