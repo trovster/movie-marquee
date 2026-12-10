@@ -17,7 +17,7 @@ try {
   const state = blankSign();
   state.lines[0] = centerLine('CREATE YOUR OWN');
   state.lines[1] = centerLine('MOVIE MARQUEE');
-  state.lines[2] = centerLine('COMING SOON');
+  state.lines[2] = centerLine('NOW SHOWING');
   const image = renderMarquee(state)
     .replace('width="1400" height="850" viewBox="0 0 1400 850"', 'width="1200" height="630" viewBox="0 45 1400 735"');
   const svg = join(temporary, 'social.svg');
