@@ -4,7 +4,7 @@ A vintage cinema sign maker. Start with three blank lines, type directly on the 
 
 Uses the same static Vite + TypeScript setup. No backend, external fonts, image services, or runtime dependencies. The marquee is original SVG artwork; the screen and PNG export use the same renderer.
 
-The HTML and CSS display the interface, alphabet tray, and a static blank marquee before JavaScript loads. Controls stay disabled and a JavaScript requirement message appears in place of **Random message** until the editor is ready. JavaScript enhances the existing markup with editing, lighting, sharing, and downloads.
+The HTML and CSS display the interface and a static blank marquee before JavaScript loads. You can type directly into all three sign rows without JavaScript; the letter tray starts closed on mobile through CSS. Other controls stay disabled and a JavaScript notice appears in place of **Random message** until the editor is ready. JavaScript enhances the existing markup with SVG letters, tray editing, lighting, sharing, and downloads, preserving any text already typed on the sign.
 
 ## Development
 

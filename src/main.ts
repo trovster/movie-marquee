@@ -10,9 +10,14 @@ const $ = <T extends HTMLElement = HTMLElement>(selector: string) => {
   return element;
 };
 
-let state: SignState = decodeSign(location.hash) || blankSign();
+let state: SignState = decodeSign(location.hash) || {
+  ...blankSign(),
+  // Preserve anything typed before the enhancement loaded.
+  lines: Array.from(document.querySelectorAll<HTMLInputElement>('.board-input'), (input) => centerLine(input.value)),
+};
 let activeRow = 0;
-let panelOpen = !window.matchMedia('(max-width: 760px)').matches;
+const mobileViewport = window.matchMedia('(max-width: 760px)');
+let panelOpen = !mobileViewport.matches;
 let selectedLetter: string | null = null;
 const history: SignState[] = [];
 let toastTimer: ReturnType<typeof setTimeout>;
@@ -57,6 +62,7 @@ function update(syncInputs = true) {
 
 function setPanel(open: boolean, restoreFocus = true) {
   panelOpen = open;
+  $('#workspace').classList.toggle('panel-open', open);
   $('#workspace').classList.toggle('panel-closed', !open);
   $('#letter-panel').inert = !open;
   $('#letter-panel').setAttribute('aria-hidden', String(!open));
@@ -66,6 +72,7 @@ function setPanel(open: boolean, restoreFocus = true) {
 
 $('.brand-mark').addEventListener('click', (event) => event.preventDefault());
 $('#tray-toggle').addEventListener('click', () => setPanel(!panelOpen));
+mobileViewport.addEventListener('change', (event) => setPanel(!event.matches, false));
 
 function breakBulb(index: number) {
   if (!state.lights || !Number.isInteger(index)) return;
@@ -399,7 +406,8 @@ bulbEffects = startBulbEffects($('#artwork'), () => state.lights, () => state.of
   }
 });
 
-// Enable the static interface only after its enhancements are ready.
+// Switch from native text to SVG letters only after the enhancements are ready.
+$('#board-inputs').classList.add('is-enhanced');
 document.querySelectorAll<HTMLButtonElement | HTMLInputElement>('#app button:disabled, #app input:disabled').forEach((control) => { control.disabled = false; });
 $('#javascript-notice').hidden = true;
 $('#example').hidden = !examples.length;
