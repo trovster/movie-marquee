@@ -15,7 +15,7 @@ const rasterise = (source, destination, width, height = width) =>
 try {
   writeFileSync(join(root, 'public/marquee.svg'), renderMarquee(blankSign(), [], { background: false }) + '\n');
   const state = blankSign();
-  state.lines[0] = centerLine('CREATE YOUR OWN');
+  state.lines[0] = centerLine('MAKE YOUR OWN');
   state.lines[1] = centerLine('MOVIE MARQUEE');
   state.lines[2] = centerLine('NOW SHOWING');
   const image = renderMarquee(state)
