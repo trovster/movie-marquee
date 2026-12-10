@@ -36,7 +36,7 @@ Development overrides are local and ignored by Git. Without Flock, leave `.env.l
 - When ten bulbs are out at once, including random outages, the bulb lights switch off. Switching **Bulbs** back on repairs all broken bulbs and starts a fresh lighting cycle. Backlighting is independent.
 - On mobile, the tray starts closed and slides open directly beneath the navigation, pushing the marquee down.
 - Use Cmd/Ctrl+Z outside a text field to undo the last board change.
-- **Download image** saves the artwork as a PNG. **Share** previews the image and offers an exact-sign link, image download, and native image sharing where supported. Shared links store the sign in their URL fragment, with no upload or server storage.
+- **Download image** saves the artwork as a PNG. **Share** previews the image and offers an exact-sign link, **Copy as image** to copy the PNG to the clipboard, image download, and native image sharing where supported. Shared links store the sign in their URL fragment, with no upload or server storage.
 
 ## Checks
 

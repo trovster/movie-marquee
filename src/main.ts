@@ -351,6 +351,7 @@ async function openShare() {
     const url = new URL(location.href); url.hash = encodeSign(state);
     $<HTMLInputElement>('#share-url').value = url.href;
     $('#share-status').textContent = '';
+    $('#copy-image').hidden = !navigator.clipboard?.write || typeof ClipboardItem === 'undefined';
     $('#share-image').hidden = !navigator.canShare?.({ files: [new File([sharedImage], 'movie-marquee.png', { type: 'image/png' })] });
     $<HTMLDialogElement>('#share-dialog').showModal();
   } catch { notify('Could not prepare your image. Please try again.'); }
@@ -368,6 +369,13 @@ $('#copy-link').addEventListener('click', async () => {
   const input = $<HTMLInputElement>('#share-url');
   try { await navigator.clipboard.writeText(input.value); }
   catch { input.focus(); input.select(); notify('Select and copy the link below to share your sign.'); }
+});
+$('#copy-image').addEventListener('click', async () => {
+  if (!sharedImage) return;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': sharedImage })]);
+    notify('Image copied to clipboard.');
+  } catch { notify('Could not copy the image. Save the image instead.'); }
 });
 $('#share-image').addEventListener('click', async () => {
   if (!sharedImage) return;
