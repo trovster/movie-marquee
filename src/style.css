@@ -144,7 +144,7 @@ button { -webkit-user-select: none; user-select: none; }
 .dragging, .dragging * { cursor: grabbing !important; user-select: none; }
 
 .toast { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px); border: 1px solid #756342; background: #303125; color: #f1e6ca; border-radius: 6px; padding: 13px 20px; font-size: 14px; box-shadow: 0 8px 30px #0005; z-index: 200; text-align: center; }
-.share-dialog { width: min(620px, calc(100% - 32px)); background: #22241e; border: 1px solid #5b5b46; border-radius: 10px; color: #eae6d6; padding: 26px; box-shadow: 0 25px 100px #0008; }
+.share-dialog { outline: none; width: min(620px, calc(100% - 32px)); background: #22241e; border: 1px solid #5b5b46; border-radius: 10px; color: #eae6d6; padding: 26px; box-shadow: 0 25px 100px #0008; }
 .share-dialog::backdrop { background: #080a07c9; backdrop-filter: blur(6px); }
 .dialog-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
 .share-dialog h2 { font-family: var(--serif); font-size: 27px; font-weight: 400; letter-spacing: -.65px; margin: 0; }
@@ -228,3 +228,13 @@ button { -webkit-user-select: none; user-select: none; }
   .marquee-bulb.is-flickering .bulb-light { animation: none; }
   .marquee-bulb.is-popping .bulb-pop { animation: none; }
 }
+
+/* Home-screen web app: a loading screen until the editor is ready. */
+.loader { display: none; }
+@media (display-mode: standalone) {
+  .loader { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; background: #151614; transition: opacity .4s, visibility .4s; }
+  .loader-mark { font-family: var(--serif); font-size: 34px; letter-spacing: -.7px; animation: loader-pulse 1.2s ease-in-out infinite alternate; }
+  .loader-mark span { color: var(--accent); }
+  [data-loaded] .loader { opacity: 0; visibility: hidden; }
+}
+@keyframes loader-pulse { to { opacity: .4; } }

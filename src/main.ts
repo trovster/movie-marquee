@@ -361,6 +361,7 @@ async function openShare() {
     $('#copy-image').hidden = !navigator.clipboard?.write || typeof ClipboardItem === 'undefined';
     $('#share-image').hidden = !navigator.canShare?.({ files: [new File([sharedImage], 'movie-marquee.png', { type: 'image/png' })] });
     $<HTMLDialogElement>('#share-dialog').showModal();
+    $<HTMLDialogElement>('#share-dialog').focus(); // the dialog, not its close button
   } catch { notify('Could not prepare your image. Please try again.'); }
   finally { exportBusy = false; $<HTMLButtonElement>('#share').disabled = false; }
 }
@@ -411,3 +412,6 @@ $('#board-inputs').classList.add('is-enhanced');
 document.querySelectorAll<HTMLButtonElement | HTMLInputElement>('#app button:disabled, #app input:disabled').forEach((control) => { control.disabled = false; });
 $('#javascript-notice').hidden = true;
 $('#example').hidden = !examples.length;
+// The web-app loading screen (CSS, standalone only) lifts once the editor is ready.
+document.documentElement.dataset.loaded = 'true';
+if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('/sw.js');

@@ -26,11 +26,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://movie-marquee.trovster.com/" />
     <link rel="stylesheet" href="/src/style.css" />
     <title>Make Your Own Movie Marquee</title>
   </head>
   <body>
+    <div class="loader" aria-hidden="true">
+      <span class="loader-mark">Movie <span>Marquee</span></span>
+    </div>
     <div id="app">
       <header class="header">
         <div class="brand">
@@ -154,7 +160,7 @@
         </section>
       </main>
       <div class="toast" id="toast" role="status" hidden></div>
-      <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
+      <dialog id="share-dialog" class="share-dialog" tabindex="-1" aria-labelledby="share-title">
         <div class="dialog-heading">
           <h2 id="share-title">Share your marquee</h2>
           <button class="icon-button" id="close-share" type="button" aria-label="Close sharing options" disabled>
